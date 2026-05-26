@@ -1,0 +1,17 @@
+<!-- views/account_tax_views.xml -->
+<odoo>
+    <record id="view_tax_form_inherit_ao" model="ir.ui.view">
+        <field name="name">account.tax.form.inherit.ao</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <group string="Configurações Fiscais Angola (AGT)">
+                    <field name="agt_tax_type"/>
+                    <field name="agt_tax_code"/>
+                    <field name="agt_exemption_reason_code" invisible="agt_tax_code != 'ISE'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

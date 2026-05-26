@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_api_ao" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='comment']" position="after">
+            <div t-if="o.company_id.country_id.code == 'AO' and o.api_fiscal_status == 'sent'" class="mt-4 p-3 border style='font-size: 0.8rem; background-color: #f8f9fa;'">
+                <p class="mb-1">
+                    <strong>Certificação Digital - Angola</strong>
+                </p>
+                <p class="mb-1">
+                    <strong>ID Fiscal:</strong> <span t-out="o.api_invoice_id"/><br/>
+                    <strong>Assinatura:</strong> <span t-out="o.agt_jws_signature"/>
+                </p>
+                <p class="text-muted" style="font-size: 0.7rem;">
+                    Este documento foi processado informaticamente e validado via API certificada pela AGT.
+                </p>
+            </div>
+        </xpath>
+    </template>
+</odoo>

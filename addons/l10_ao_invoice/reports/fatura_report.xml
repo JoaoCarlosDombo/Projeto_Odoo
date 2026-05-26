@@ -1,0 +1,127 @@
+<odoo>
+  <data>
+    
+    <!-- RELATÓRIO - Fatura -->
+    <report
+      id="modulo_fatura.fatura_report"
+      model="modulo_fatura.fatura"
+      string="Fatura"
+      report_type="qweb-pdf"
+      name="modulo_fatura.report_fatura_template"
+      file="modulo_fatura.report_fatura_template"
+    />
+
+    <!-- TEMPLATE DO RELATÓRIO -->
+    <template id="modulo_fatura.report_fatura_template">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <t t-call="web.external_layout">
+            <div class="page">
+              
+              <!-- CABEÇALHO -->
+              <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="font-weight: bold; font-size: 32px;">FACTURA</h1>
+              </div>
+
+              <!-- DADOS DO CONTRIBUINTE -->
+              <table style="width: 100%; margin-bottom: 30px;">
+                <tr>
+                  <td style="width: 50%; vertical-align: top;">
+                    <strong>Contribuinte:</strong> <t t-esc="o.contribuinte"/><br/>
+                    <strong>Localização:</strong> <t t-esc="o.localizacao"/><br/>
+                    <strong>Contato:</strong> <t t-esc="o.contato"/><br/>
+                    <strong>NIF:</strong> <t t-esc="o.nif"/><br/>
+                  </td>
+                  <td style="width: 50%; vertical-align: top; text-align: right;">
+                    <strong>Nº de Contribuinte:</strong> <t t-esc="o.agt_numero_contribuinte"/><br/>
+                    <strong>Morada:</strong> <t t-esc="o.agt_endereco"/><br/>
+                    <t t-esc="o.agt_morada"/><br/>
+                    <strong>Telefone:</strong> <t t-esc="o.agt_telefone"/><br/>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- DADOS DA FATURA -->
+              <table style="width: 100%; margin-bottom: 30px;">
+                <tr>
+                  <td><strong>Nº de Fatura:</strong> <t t-esc="o.numero_fatura"/></td>
+                  <td><strong>Data de Emissão:</strong> <t t-esc="o.data_emissao.strftime('%d/%m/%Y - %H:%M')"/></td>
+                </tr>
+              </table>
+
+              <!-- TABELA DE LINHAS -->
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                <thead>
+                  <tr style="background-color: #e8e8e8; border: 1px solid #ccc;">
+                    <th style="border: 1px solid #ccc; padding: 8px;">Tipo</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Código</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Descrição</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Qt</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Preço Unit</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Desconto</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Valor</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">IEC</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">IVA</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Isolo</th>
+                    <th style="border: 1px solid #ccc; padding: 8px;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="o.linha_ids" t-as="linha">
+                    <tr style="border: 1px solid #ccc;">
+                      <td style="border: 1px solid #ccc; padding: 8px;"><t t-esc="linha.tipo"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px;"><t t-esc="linha.codigo"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px;"><t t-esc="linha.descricao"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.quantidade"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.preco_unitario"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.desconto"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.quantidade * linha.preco_unitario"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.iec"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.iva"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.isolo"/></td>
+                      <td style="border: 1px solid #ccc; padding: 8px; text-align: right;"><t t-esc="linha.valor_total"/></td>
+                    </tr>
+                  </t>
+                </tbody>
+              </table>
+
+              <!-- TOTAIS -->
+              <table style="width: 100%; margin-bottom: 30px;">
+                <tr style="background-color: #f5f5f5;">
+                  <td style="width: 50%;"><strong>Subtotal:</strong></td>
+                  <td style="text-align: right;"><t t-esc="o.subtotal"/></td>
+                </tr>
+                <tr style="background-color: #f5f5f5;">
+                  <td><strong>Desconto Total:</strong></td>
+                  <td style="text-align: right;"><t t-esc="o.desconto_total"/></td>
+                </tr>
+                <tr style="background-color: #f5f5f5;">
+                  <td><strong>IEC:</strong></td>
+                  <td style="text-align: right;"><t t-esc="o.iec"/></td>
+                </tr>
+                <tr style="background-color: #f5f5f5;">
+                  <td><strong>IVA:</strong></td>
+                  <td style="text-align: right;"><t t-esc="o.iva"/></td>
+                </tr>
+                <tr style="background-color: #f5f5f5;">
+                  <td><strong>ISOLO:</strong></td>
+                  <td style="text-align: right;"><t t-esc="o.isolo"/></td>
+                </tr>
+                <tr style="background-color: #003366; color: white; font-weight: bold;">
+                  <td style="padding: 12px;"><strong>TOTAL A PAGAR:</strong></td>
+                  <td style="text-align: right; padding: 12px;"><t t-esc="o.total"/></td>
+                </tr>
+              </table>
+
+              <p style="font-size: 11px; color: #666;">
+                <em>Valores em <t t-esc="dict([('kz', 'Kwanzas'), ('usd', 'Dólares'), ('eur', 'Euros')]).get(o.moeda, o.moeda)"/></em>
+              </p>
+
+            </div>
+          </t t-call>
+        </t>
+      </t t-call>
+    </template>
+
+  </data>
+</odoo>

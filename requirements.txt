@@ -1,0 +1,17 @@
+# Integração de APIs e Comunicação Web
+requests==2.32.3
+urllib3==2.2.1
+
+# Manipulação de Dados, Análise e Relatórios Financeiros
+pandas==2.2.2
+numpy==1.26.4
+
+# Manipulação de XML (Útil para Faturação Eletrónica / Web Services)
+xmltodict==0.13.0
+lxml==5.2.2
+
+# Formatação e Manipulação de Datas Complexas
+python-dateutil==2.9.0.post0
+
+# Cálculo Numérico de Precisão (Evitar erros de arredondamento em faturas)
+num2words==0.5.13

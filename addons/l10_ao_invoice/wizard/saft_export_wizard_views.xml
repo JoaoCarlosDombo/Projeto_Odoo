@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_saft_export_wizard_form" model="ir.ui.view">
+        <field name="name">saft.export.wizard.form</field>
+        <field name="model">saft.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Exportar SAF-T Angola">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" readonly="1" widget="binary" invisible="not file_data"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Gerar Ficheiro XML" type="object" name="action_export" class="btn-primary" invisible="file_data"/>
+                    <button string="Fechar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+        </record>
+
+    <record id="action_saft_export_wizard" model="ir.actions.act_window">
+        <field name="name">Exportar SAF-T (AO)</field>
+        <field name="res_model">saft.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_saft_export_ao" name="SAF-T Angola (AGT)" parent="account.menu_finance_reports" action="action_saft_export_wizard" sequence="100"/>
+  </data>
+</odoo>

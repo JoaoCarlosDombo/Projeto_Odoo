@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="tax_reason_m10" model="account.tax.report.line">
+            <field name="name">M10 - Isenção nos termos do artigo 12.º do CIVA</field>
+            <field name="code">M10</field>
+        </record>
+        <record id="tax_reason_m11" model="account.tax.report.line">
+            <field name="name">M11 - Regime Simplificado (Artigo 26.º do CIVA)</field>
+            <field name="code">M11</field>
+        </record>
+        <record id="tax_reason_m15" model="account.tax.report.line">
+            <field name="name">M15 - Regime de Exclusão (Artigo 5.º do CIVA)</field>
+            <field name="code">M15</field>
+        </record>
+    </data>
+</odoo>

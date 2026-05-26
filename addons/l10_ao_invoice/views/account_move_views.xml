@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_ao_api" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.ao.api</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Adiciona o Botão Técnico no Cabeçalho -->
+            <xpath expr="//header" position="inside">
+                <button name="action_retry_api_send" 
+                        string="Reenviar para API AGT" 
+                        type="object" 
+                        class="btn-danger" 
+                        invisible="state != 'posted' or api_fiscal_status == 'sent'"/>
+            </xpath>
+
+            <!-- Painel de Auditoria de Integração na Ficha -->
+            <xpath expr="//sheet/group/group" position="inside">
+                <field name="api_fiscal_status" widget="badge" 
+                       decoration-success="api_fiscal_status == 'sent'" 
+                       decoration-danger="api_fiscal_status == 'error'"
+                       decoration-muted="api_fiscal_status == 'draft'"/>
+                <field name="api_invoice_id" invisible="not api_invoice_id"/>
+                <field name="agt_jws_signature" invisible="not agt_jws_signature"/>
+                <field name="api_error_message" invisible="not api_error_message" style="color: #dc3545; font-weight: bold;"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

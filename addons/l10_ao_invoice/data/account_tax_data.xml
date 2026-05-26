@@ -1,0 +1,21 @@
+<!-- data/account_tax_data.xml -->
+<odoo>
+    <data noupdate="1">
+        <!-- Criar grupo de impostos para IVA -->
+        <record id="tax_group_iva" model="account.tax.group">
+            <field name="name">IVA - Imposto sobre Valor Acrescentado</field>
+            <field name="country_id" ref="base.ao"/>
+        </record>
+        
+        <record id="tax_iva_14_sales" model="account.tax">
+            <field name="name">IVA 14% (Transmissão Geral)</field>
+            <field name="amount">14.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="tax_group_id" ref="tax_group_iva"/>
+            <!-- Campos customizados para o SAF-T AO -->
+            <field name="agt_tax_type">IVA</field>
+            <field name="agt_tax_code">NOR</field> <!-- Normal -->
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Odoo
+*.log
+*.pot
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node modules (if applicable)
+node_modules/
+npm-debug.log
+
+# Test and coverage
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# OS files
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Docker volumes/data
+pgdata/
+var/

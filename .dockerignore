@@ -1,0 +1,67 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+README.rst
+LICENSE
+CHANGELOG.md
+CONTRIBUTING.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Development
+.env
+.env.*
+venv/
+env/
+ENV/
+.venv
+
+# Testing and CI
+.github/
+.gitlab-ci.yml
+.travis.yml
+.coveragerc
+.pytest_cache/
+htmlcov/
+.tox/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml
+Dockerfile.dev
